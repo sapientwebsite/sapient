@@ -82,10 +82,24 @@ export const serviceProviders: { type: string; name: string; address?: string }[
     address:
       '907, B Wing, 9th Floor, Kohinoor Square, N C Kelkar Road, Dadar (West), Mumbai - 400028, Maharashtra, India',
   },
-  { type: 'Tax Advisor - US', name: 'Grant Thornton' },
-  { type: 'Tax Advisor - Domestic', name: 'iMark Advisors' },
-  { type: 'Legal Advisor', name: 'Economic Laws Practice (ELP)' },
-  { type: 'Legal Advisor', name: 'Lakshmikumaran & Sridharan Attorneys' },
+  {
+    type: 'Tax Advisor - US',
+    name: 'Grant Thornton Bharat LLP',
+    address:
+      '16th Floor, Tower III, One International Center, SB Marg, Prabhadevi (W), Mumbai - 400013, Maharashtra, India',
+  },
+  {
+    type: 'Tax Advisor - Domestic',
+    name: 'iMark Advisors',
+    address:
+      '407, 4th Floor, Addor Ambition, Near Lakhudi Circle, Beside Vimal House, Navrangpura, Ahmedabad - 380014, Gujarat, India',
+  },
+  {
+    type: 'Legal Advisor',
+    name: 'Lakshmikumaran & Sridharan Attorneys',
+    address:
+      'B&C Wing, 2nd Floor, CNERGY, Appa Saheb Marathe Marg, Prabhadevi, Mumbai - 400025, Maharashtra, India',
+  },
 ];
 
 export const keyPersonnel = [
