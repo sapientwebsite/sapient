@@ -4,10 +4,14 @@ import Footer from '../framer/footer';
 import WebsiteDeclaration from '../components/WebsiteDeclaration';
 import {
   activities,
+  complaintsStatus,
   contact,
   fme,
   grievance,
+  ifscaDisclaimer,
   keyPersonnel,
+  lastUpdated,
+  otherDisclosures,
   schemes,
   serviceProviders,
 } from '../data/ifscFme';
@@ -22,7 +26,8 @@ const navSections = [
   { id: 'schemes', label: 'Funds & Schemes' },
   { id: 'providers', label: 'Service Providers' },
   { id: 'personnel', label: 'Key Management' },
-  { id: 'grievance', label: 'Grievance Redressal' },
+  { id: 'grievance', label: 'Complaints & Grievance' },
+  { id: 'disclosures', label: 'Other Disclosures' },
 ] as const;
 
 function SectionHeading({
@@ -80,7 +85,7 @@ function MetaRow({ label, value }: { label: string; value: React.ReactNode }) {
 }
 
 export default function IFSCPage() {
-  const [active, setActive] = useState(navSections[0].id);
+  const [active, setActive] = useState<string>(navSections[0].id);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -173,6 +178,20 @@ export default function IFSCPage() {
                   style={{ fontFamily: fontBody }}
                 >
                   {fme.category}
+                </p>
+              </div>
+              <div>
+                <p
+                  className="text-[11px] uppercase tracking-[0.08em] text-white/50 mb-1"
+                  style={{ fontFamily: fontBody }}
+                >
+                  Last updated
+                </p>
+                <p
+                  className="text-[14px] sm:text-[16px] font-medium text-white/90"
+                  style={{ fontFamily: fontBody }}
+                >
+                  {lastUpdated}
                 </p>
               </div>
             </div>
@@ -275,6 +294,10 @@ export default function IFSCPage() {
                     value={contact.registeredOffice}
                   />
                   <MetaRow
+                    label="Correspondence address"
+                    value={contact.correspondenceAddress}
+                  />
+                  <MetaRow
                     label="Telephone"
                     value={
                       <a
@@ -322,6 +345,7 @@ export default function IFSCPage() {
                   value={activities.fundManagement}
                 />
                 <MetaRow label="Fund categories" value={activities.fundTypes} />
+                <MetaRow label="Portfolio management" value={activities.pms} />
                 <MetaRow
                   label="Other permissible"
                   value={activities.otherPermissible}
@@ -388,7 +412,7 @@ export default function IFSCPage() {
                 title="Service providers for IFSC operations"
               />
               <div className="overflow-x-auto rounded-[20px] border border-[#17231E]/10 bg-white">
-                <table className="w-full min-w-[520px] text-left border-collapse">
+                <table className="w-full min-w-[760px] text-left border-collapse">
                   <thead>
                     <tr className="bg-[#f5f2eb]">
                       <th
@@ -402,6 +426,12 @@ export default function IFSCPage() {
                         style={{ fontFamily: fontBody }}
                       >
                         Name
+                      </th>
+                      <th
+                        className="px-5 sm:px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.04em] text-[#78716C]"
+                        style={{ fontFamily: fontBody }}
+                      >
+                        Address
                       </th>
                     </tr>
                   </thead>
@@ -422,6 +452,12 @@ export default function IFSCPage() {
                           style={{ fontFamily: fontBody }}
                         >
                           {sp.name}
+                        </td>
+                        <td
+                          className="px-5 sm:px-6 py-4 text-[13px] sm:text-[14px] text-[#475569] leading-[155%]"
+                          style={{ fontFamily: fontBody }}
+                        >
+                          {sp.address ?? '—'}
                         </td>
                       </tr>
                     ))}
@@ -489,46 +525,173 @@ export default function IFSCPage() {
             <section id="grievance" className="scroll-mt-28">
               <SectionHeading
                 eyebrow="07 — Investor Grievance"
-                title="Grievance redressal"
+                title="Complaint Handling and Grievance Redressal"
               />
               <div className="flex flex-col gap-6">
+                <div className="rounded-[20px] sm:rounded-[24px] border border-[#17231E]/10 bg-white p-6 sm:p-8">
+                  <p
+                    className="text-[14px] sm:text-[16px] text-[#334155] leading-[165%]"
+                    style={{ fontFamily: fontBody }}
+                  >
+                    Complaints can be sent to{' '}
+                    <a
+                      href={`mailto:${grievance.email}`}
+                      className="underline decoration-[#17231E]/25 underline-offset-4 hover:decoration-[#17231E]"
+                    >
+                      {grievance.email}
+                    </a>{' '}
+                    or in writing to our GIFT City office (see registered office above), as per the IFSCA circular dated 2 December 2024.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                  {grievance.levels.map((l) => (
+                    <div
+                      key={l.level}
+                      className="rounded-[20px] sm:rounded-[24px] bg-[#f5f2eb] p-6 sm:p-8 flex flex-col gap-3"
+                    >
+                      <p
+                        className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5C6B4A]"
+                        style={{ fontFamily: fontBody }}
+                      >
+                        {l.level}
+                      </p>
+                      <h3
+                        className="text-[16px] sm:text-[18px] font-bold text-[#17231E] leading-[125%]"
+                        style={{ fontFamily: fontDisplay }}
+                      >
+                        {l.title}
+                      </h3>
+                      {l.name ? (
+                        <p className="text-[14px] text-[#17231E]" style={{ fontFamily: fontBody }}>
+                          {l.name}
+                        </p>
+                      ) : null}
+                      <div className="flex flex-col gap-1.5 pt-2 border-t border-[#17231E]/10">
+                        <a
+                          href={`mailto:${l.email}`}
+                          className="text-[14px] text-[#17231E] underline decoration-[#17231E]/25 underline-offset-4 hover:decoration-[#17231E] break-all"
+                          style={{ fontFamily: fontBody }}
+                        >
+                          {l.email}
+                        </a>
+                        {l.telephone ? (
+                          <a
+                            href={`tel:${l.telephone.replace(/\s/g, '')}`}
+                            className="text-[14px] text-[#17231E]/80"
+                            style={{ fontFamily: fontBody }}
+                          >
+                            {l.telephone}
+                          </a>
+                        ) : null}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
                 <div className="rounded-[20px] sm:rounded-[24px] border border-[#17231E]/10 bg-white p-6 sm:p-8">
                   <h3
                     className="text-[16px] sm:text-[18px] font-bold text-[#17231E] mb-4"
                     style={{ fontFamily: fontDisplay }}
                   >
-                    Escalation matrix
+                    Timelines
                   </h3>
-                  <p
-                    className="text-[14px] sm:text-[16px] text-[#334155] leading-[165%] mb-4"
-                    style={{ fontFamily: fontBody }}
-                  >
-                    {grievance.escalationMatrix}
-                  </p>
-                  <p
-                    className="text-[14px] sm:text-[15px] font-medium text-[#17231E] leading-[160%]"
-                    style={{ fontFamily: fontBody }}
-                  >
-                    {grievance.escalationContacts}
-                  </p>
+                  <ul className="list-disc pl-5 flex flex-col gap-2">
+                    {grievance.timelines.map((t) => (
+                      <li
+                        key={t}
+                        className="text-[14px] sm:text-[16px] text-[#334155] leading-[160%]"
+                        style={{ fontFamily: fontBody }}
+                      >
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="rounded-[20px] sm:rounded-[24px] bg-[#f5f2eb] p-6 sm:p-8">
+                <div className="rounded-[20px] sm:rounded-[24px] border border-[#17231E]/10 bg-white p-6 sm:p-8">
                   <h3
                     className="text-[16px] sm:text-[18px] font-bold text-[#17231E] mb-4"
                     style={{ fontFamily: fontDisplay }}
                   >
-                    Grievance Redressal Officer
+                    Status of investor complaints
                   </h3>
-                  <dl>
-                    <MetaRow label="Name" value={grievance.gro.name} />
-                    <MetaRow
-                      label="Designation"
-                      value={grievance.gro.designation}
-                    />
-                  </dl>
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[520px] text-left border-collapse">
+                      <thead>
+                        <tr className="bg-[#f5f2eb]">
+                          {['Quarter', 'Received', 'Disposed of', 'Pending at quarter-end'].map((h) => (
+                            <th
+                              key={h}
+                              className="px-4 sm:px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.04em] text-[#78716C]"
+                              style={{ fontFamily: fontBody }}
+                            >
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {complaintsStatus.map((row) => (
+                          <tr key={row.quarter} className="border-t border-[#17231E]/08">
+                            <td
+                              className="px-4 sm:px-5 py-3.5 text-[13px] sm:text-[14px] text-[#17231E]"
+                              style={{ fontFamily: fontBody }}
+                            >
+                              {row.quarter}
+                            </td>
+                            {[row.received, row.disposed, row.pending].map((n, i) => (
+                              <td
+                                key={i}
+                                className="px-4 sm:px-5 py-3.5 text-[14px] sm:text-[15px] font-semibold text-[#17231E]"
+                                style={{ fontFamily: fontBody }}
+                              >
+                                {n}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
+            </section>
+
+            <section id="disclosures" className="scroll-mt-28">
+              <SectionHeading
+                eyebrow="08 — Other Disclosures"
+                title="Other disclosures"
+              />
+              <dl>
+                <MetaRow label="Schemes outside IFSC" value={otherDisclosures.schemesOutsideIfsc} />
+                <MetaRow label="Regulatory actions" value={otherDisclosures.regulatoryActions} />
+                <MetaRow label="Other disclosures" value={otherDisclosures.other} />
+              </dl>
+            </section>
+
+            <section
+              aria-label="IFSCA registration disclaimer"
+              className="rounded-[20px] sm:rounded-[24px] border-l-4 border-[#5C6B4A] bg-[#E5EBD1]/55 p-6 sm:p-8 flex flex-col gap-3"
+            >
+              <p
+                className="text-[11px] sm:text-[12px] font-semibold tracking-[0.08em] uppercase text-[#5C6B4A]"
+                style={{ fontFamily: fontBody }}
+              >
+                IFSCA disclaimer
+              </p>
+              <p
+                className="text-[14px] sm:text-[16px] font-medium text-[#17231E] leading-[160%]"
+                style={{ fontFamily: fontBody }}
+              >
+                {ifscaDisclaimer}
+              </p>
+              <p
+                className="text-[12px] sm:text-[13px] text-[#475569] pt-2"
+                style={{ fontFamily: fontBody }}
+              >
+                Last updated: {lastUpdated}
+              </p>
             </section>
           </div>
         </div>
