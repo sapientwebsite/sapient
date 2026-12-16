@@ -14,6 +14,7 @@ import DisclaimerPage from './pages/DisclaimerPage';
 import KYCPage from './pages/KYCPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import IFSCPage from './pages/IFSCPage';
+import RegistrationsPage from './pages/RegistrationsPage';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
@@ -116,6 +117,10 @@ export default function App() {
 
   if (currentPath === '/disclosure') {
     return <DisclosurePage />;
+  }
+
+  if (currentPath === '/registrations') {
+    return <RegistrationsPage />;
   }
 
   if (currentPath === '/terms-conditions') {
